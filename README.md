@@ -5,7 +5,7 @@
 Technology Stack: Java | Spring Boot | MySQL | React.js | REST API
 
 **🔷 Project Overview**
-Library Management System is a full-stack web application developed to digitize and automate the day-to-day operations of a library. The system allows administrators to manage books, register users, and track book issue and return transactions through a clean and interactive web interface.
+Library-Management-System is a full-stack web application developed to digitize and automate the day-to-day operations of a library. The system allows administrators to manage books, register users, and track book issue and return transactions through a clean and interactive web interface.
 
 **🔷 Objectives**
 The main objectives of this project are to eliminate manual paper-based library records, provide a centralized system to manage books and members, enable real-time tracking of book availability, and maintain a complete history of all book transactions.
@@ -29,4 +29,6 @@ Three relational tables are designed: books, users, and transactions. The transa
 
 **Frontend** — React.js
 The frontend is developed using React.js as a single-page application (SPA). Axios is used as the HTTP client to consume the Spring Boot REST APIs. React Router DOM handles client-side navigation between the Books, Users, and Transactions pages. Components are organized into pages, components, and services folders for clean maintainability.
+
+
 
