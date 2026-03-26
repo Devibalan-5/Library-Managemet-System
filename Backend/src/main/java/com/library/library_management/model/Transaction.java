@@ -19,12 +19,10 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Many transactions can be for one book
     @ManyToOne
     @JoinColumn(name = "book_id", nullable = false)
     private Book book;
 
-    // Many transactions can belong to one user
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;

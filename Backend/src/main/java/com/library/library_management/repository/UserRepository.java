@@ -12,15 +12,8 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // Find user by email (for login / duplicate check)
     Optional<User> findByEmail(String email);
-
-    // Find users by name (partial, case-insensitive)
     List<User> findByNameContainingIgnoreCase(String name);
-
-    // Find users by role (ADMIN or MEMBER)
     List<User> findByRole(User.Role role);
-
-    // Check if email already exists
     boolean existsByEmail(String email);
 }

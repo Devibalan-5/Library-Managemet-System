@@ -12,18 +12,9 @@ import java.util.Optional;
 @Repository
 public interface BookRepository extends JpaRepository<Book, Long> {
 
-    // Find books by title (partial match, case-insensitive)
     List<Book> findByTitleContainingIgnoreCase(String title);
-
-    // Find books by author
     List<Book> findByAuthorContainingIgnoreCase(String author);
-
-    // Find book by ISBN
     Optional<Book> findByIsbn(String isbn);
-
-    // Find all available books (available > 0)
     List<Book> findByAvailableGreaterThan(int available);
-
-    // Find books by genre
     List<Book> findByGenreIgnoreCase(String genre);
 }

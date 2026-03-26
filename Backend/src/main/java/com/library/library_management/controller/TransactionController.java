@@ -12,22 +12,19 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/transactions")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3002"})
 public class TransactionController {
 
     @Autowired
     private TransactionService transactionService;
 
-    // ─── GET ALL TRANSACTIONS ────────────────────────────────────
-    // GET http://localhost:8080/api/transactions
+
     @GetMapping
     public ResponseEntity<List<Transaction>> getAllTransactions() {
         List<Transaction> transactions = transactionService.getAllTransactions();
         return ResponseEntity.ok(transactions);
     }
 
-    // ─── GET TRANSACTION BY ID ───────────────────────────────────
-    // GET http://localhost:8080/api/transactions/1
     @GetMapping("/{id}")
     public ResponseEntity<Transaction> getTransactionById(@PathVariable Long id) {
         try {
@@ -38,11 +35,9 @@ public class TransactionController {
         }
     }
 
-    // ─── ISSUE BOOK ──────────────────────────────────────────────
-    // POST http://localhost:8080/api/transactions/issue?bookId=1&userId=1
     @PostMapping("/issue")
     public ResponseEntity<?> issueBook(@RequestParam Long bookId,
-                                       @RequestParam Long userId) {
+            @RequestParam Long userId) {
         try {
             Transaction transaction = transactionService.issueBook(bookId, userId);
             return ResponseEntity.status(HttpStatus.CREATED).body(transaction);
@@ -51,8 +46,6 @@ public class TransactionController {
         }
     }
 
-    // ─── RETURN BOOK ─────────────────────────────────────────────
-    // PUT http://localhost:8080/api/transactions/return/1
     @PutMapping("/return/{transactionId}")
     public ResponseEntity<?> returnBook(@PathVariable Long transactionId) {
         try {
@@ -63,8 +56,6 @@ public class TransactionController {
         }
     }
 
-    // ─── GET TRANSACTIONS BY USER ────────────────────────────────
-    // GET http://localhost:8080/api/transactions/user/1
     @GetMapping("/user/{userId}")
     public ResponseEntity<?> getTransactionsByUser(@PathVariable Long userId) {
         try {
@@ -75,8 +66,7 @@ public class TransactionController {
         }
     }
 
-    // ─── GET TRANSACTIONS BY BOOK ────────────────────────────────
-    // GET http://localhost:8080/api/transactions/book/1
+
     @GetMapping("/book/{bookId}")
     public ResponseEntity<?> getTransactionsByBook(@PathVariable Long bookId) {
         try {
@@ -87,8 +77,7 @@ public class TransactionController {
         }
     }
 
-    // ─── GET ALL ISSUED TRANSACTIONS ─────────────────────────────
-    // GET http://localhost:8080/api/transactions/issued
+
     @GetMapping("/issued")
     public ResponseEntity<List<Transaction>> getIssuedTransactions() {
         List<Transaction> transactions = transactionService.getIssuedTransactions();
